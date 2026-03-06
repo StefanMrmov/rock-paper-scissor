@@ -12,5 +12,13 @@ if(choice<=33){
 }
 }
 
+function getHumanChoice(){
+let choice=window.prompt("What will it be, rock paper or scissor?");
+choice=choice.toLowerCase();
+return choice.charAt(0).toUpperCase() + choice.slice(1);
+}
+
 let computerChoice=getComputerChoice()
+let humanChoice=getHumanChoice();
 console.log(computerChoice);
+console.log(humanChoice);
