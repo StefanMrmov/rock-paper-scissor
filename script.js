@@ -26,36 +26,34 @@ if(computer==human){
 }
 }
 
-function playGame(result){
-if(result==2){
-    return 2;
-}else if(result==1){
-    return 1;
-}else{
-    return 0;
-}
-}
-
+function playGame(){
 let computerChoice=getComputerChoice();
 let humanChoice=getHumanChoice();
 let humanScore=0;
 let computerScore=0;
 
-
 while(1){
-if(playGame(playRound(computerChoice,humanChoice))==2){
+    if(playRound(computerChoice,humanChoice)==2){
     console.log("You win. " +humanChoice+ " beats " + computerChoice);
     humanScore++;
-}else if(playGame(playRound(computerChoice,humanChoice))==1){
+}else if(playRound(computerChoice,humanChoice)==1){
     console.log("You lose. "+computerChoice+ " beats " + humanChoice)
     computerScore++;
 }else{
     console.log("It's a draw")
 }
 if(humanScore==5){
+console.log(computerChoice);
+console.log(humanChoice);
+console.log("player score:", humanScore);
+console.log("computer score:", computerScore);
 console.log("Human won. GOOD JOB!")
 break;
 }else if(computerScore==5){
+console.log(computerChoice);
+console.log(humanChoice);
+console.log("player score:", humanScore);
+console.log("computer score:", computerScore);
 console.log("Clanker won. Damn...")
 break;
 }
@@ -66,3 +64,8 @@ console.log("computer score:", computerScore);
 computerChoice=getComputerChoice();
 humanChoice=getHumanChoice();
 }
+}
+
+
+playGame();
+
